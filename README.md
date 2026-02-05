@@ -1,27 +1,54 @@
-<a name="readme-top"></a>
+# CS-6580 Capstone: Seattle Rain Risk Forecaster
 
-# 
+## Team
+- **Team Name:** Wildcats Data Lab
+- **Members & Roles:**
+  - Kevin Bell — Project Manager / Data Engineer
 
---------------------------------------------------------------------------------------------------------------------------
-== We're Using GitHub Under Protest ==
+## Project Overview
+End-to-end data science project to predict whether it will rain in Seattle on a given day. The project uses two open-source datasets that are small enough for GitHub.
 
-This project is currently hosted on GitHub.  This is not ideal; GitHub is a
-proprietary, trade-secret system that is not Free and Open Souce Software
-(FOSS).  We are deeply concerned about using a proprietary system like GitHub
-to develop our FOSS project. I have a [website](https://bellKevin.me) where the
-project contributors are actively discussing how we can move away from GitHub
-in the long term.  We urge you to read about the [Give up GitHub](https://GiveUpGitHub.org) campaign 
-from [the Software Freedom Conservancy](https://sfconservancy.org) to understand some of the reasons why GitHub is not 
-a good place to host FOSS projects.
+## Datasets
+1. **Seattle Weather (daily observations)**  
+   https://raw.githubusercontent.com/vega/vega-datasets/main/data/seattle-weather.csv
+2. **Seattle Weather Hourly Normals (climatology baseline)**  
+   https://raw.githubusercontent.com/vega/vega-datasets/main/data/seattle-weather-hourly-normals.csv
 
-If you are a contributor who personally has already quit using GitHub, please
-email me at **bellKevin@pm.me** for how to send us contributions without
-using GitHub directly.
+Both are free, no API key required, and small.
 
-Any use of this project's code by GitHub Copilot, past or present, is done
-without our permission.  We do not consent to GitHub's use of this project's
-code in Copilot.
+## Business Question
+Can Seattle event managers get an actionable rain-risk signal from recent weather conditions enriched with day-of-year climate normals?
 
-![Logo of the GiveUpGitHub campaign](https://sfconservancy.org/img/GiveUpGitHub.png)
+## Repository Structure
+- `data/raw`, `data/interim`, `data/processed`
+- `docs/`
+- `notebooks/`
+- `results/`
+- `src/`
+- `tests/`
 
-<p align="right"><a href="#readme-top">back to top</a></p>
+## Run
+```bash
+pip install -r requirements.txt
+python -m src.run_pipeline --skip-db
+```
+
+## Run with PostgreSQL
+```bash
+export DATABASE_URL="postgresql+psycopg://postgres:postgres@localhost:5432/cs6580_project"
+python -m src.run_pipeline
+```
+
+## PostgreSQL Setup (tested)
+```bash
+apt-get update
+apt-get install -y postgresql postgresql-contrib
+service postgresql start
+sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres';"
+sudo -u postgres psql -c "CREATE DATABASE cs6580_project;"
+```
+
+## Testing
+```bash
+pytest -q
+```
