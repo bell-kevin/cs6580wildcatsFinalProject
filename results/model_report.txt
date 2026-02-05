@@ -1,0 +1,11 @@
+F1 Score: 0.9328
+ROC-AUC: 0.9560
+
+              precision    recall  f1-score   support
+
+           0       0.93      0.96      0.95       164
+           1       0.95      0.91      0.93       129
+
+    accuracy                           0.94       293
+   macro avg       0.94      0.94      0.94       293
+weighted avg       0.94      0.94      0.94       293
